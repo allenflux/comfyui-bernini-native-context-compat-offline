@@ -1,0 +1,1 @@
+python3 /app/ComfyUI/custom_nodes/comfyui-bernini-native-context-compat/fixes/patch_bias_dtype.py --comfy-root /app/ComfyUI

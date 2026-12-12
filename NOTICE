@@ -1,0 +1,12 @@
+Bernini Native Context Compatibility
+
+The window enumeration and FreeNoise ordering are adapted from:
+ComfyUI-WanAnimatePlus (Apache-2.0), commit
+95d909a787c0054f76bb68d1c3ef7a7b1ac91a33.
+Original project: ComfyUI-WanVideoWrapper by kijai.
+Window/FreeNoise algorithms also credit AnimateDiff-Evolved by Kosinkadink.
+
+This package adapts those algorithms to ComfyUI's native context-handler API.
+It does not bundle or depend on the WanAnimatePlus diffusion model or sampler.
+Changes: native ModelPatcher output, native tensor layout BCTHW, explicit
+batch/channel scope checks, and RNG state advancement before FreeNoise.

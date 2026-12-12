@@ -1,0 +1,8 @@
+--- a/comfy/ops.py
++++ b/comfy/ops.py
+@@ -331 +331,4 @@
+-        bias = post_cast(s, "bias", bias, bias_dtype, prefetch["resident"], update_weight)
++        bias = post_cast(s, "bias", bias, bias_dtype, prefetch["resident"], update_weight)
++        # LoRA requantization may restore storage dtype; the returned bias must match compute dtype.
++        if return_weights and bias.dtype != bias_dtype:
++            bias = bias.to(dtype=bias_dtype)
