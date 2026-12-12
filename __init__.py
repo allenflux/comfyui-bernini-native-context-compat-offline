@@ -9,7 +9,14 @@ import logging
 import math
 
 import torch
-import comfy.context_windows as cw
+try:
+    import comfy.context_windows as cw
+except ModuleNotFoundError as exc:
+    if exc.name != 'comfy.context_windows':
+        raise
+    cw = None
+
+_CORE_CONTEXT_HANDLER = getattr(cw, 'IndexListContextHandler', None)
 
 
 def _uniform_standard(num_frames, handler, model_options):
@@ -56,7 +63,7 @@ def _linear_weights(length, full_length, idxs, context_overlap, **kwargs):
     return weights
 
 
-class _CompatibleContextHandler(cw.IndexListContextHandler):
+class _CompatibleContextHandler(_CORE_CONTEXT_HANDLER or object):
     def _apply_freenoise(self, noise, conds, seed, model=None):
         if noise.ndim != 5 or noise.shape[0] != 1 or noise.shape[1] != 16:
             raise ValueError('BerniniNativeContextCompat requires this workflow\'s B=1, C=16 video latent.')
@@ -107,6 +114,11 @@ class BerniniNativeContextCompat:
 
     def apply(self, model, context_schedule, context_frames, context_stride,
               context_overlap, freenoise, verbose, fuse_method):
+        if _CORE_CONTEXT_HANDLER is None:
+            raise RuntimeError(
+                'Bernini 缺少 ComfyUI Core 的 comfy.context_windows.IndexListContextHandler。'
+                '请更新并重启 ComfyUI，可使用此节点的目标版本 v0.37.4。'
+            )
         if context_schedule != 'uniform_standard' or fuse_method != 'linear':
             raise ValueError('Only the original uniform_standard / linear configuration is supported.')
         size = (context_frames - 1) // 4 + 1
