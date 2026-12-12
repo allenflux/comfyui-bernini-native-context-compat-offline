@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-bernini-native-context-compat-offline"
+description = "Offline-ready, memory-guarded ComfyUI custom node pack (comfyui-bernini-native-context-compat) with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.2"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-bernini-native-context-compat-offline"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "comfyui-bernini-native-context-compat (Offline)"
+Icon = ""

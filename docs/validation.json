@@ -1,0 +1,14 @@
+{
+  "node_id": "BerniniNativeContextCompat",
+  "node_sha256": "44a8fc8bb9b22dc5f139972d6f6d5b109708faa9a833bf9c0525c08bf3e1f5ea",
+  "validated_comfyui_version": "0.37.4",
+  "gpu": "NVIDIA H200",
+  "tested_prompt_id": "e7e7d5af-f648-4379-a5f8-4c909587cf50",
+  "video_frames": 484,
+  "video_duration_seconds": 30.25,
+  "server_execution_seconds": 275.43,
+  "sol_sparse_log_count": 6,
+  "bias_gpu_case_count": 8,
+  "installer_test_count": 7,
+  "image_build_performed": false
+}
