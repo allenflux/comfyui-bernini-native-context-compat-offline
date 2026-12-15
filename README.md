@@ -1,40 +1,62 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Bernini Native Context Compat · 设置视频采样窗口的重叠与融合方式"></h1>
+# Bernini Native Context Compat
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-为 Bernini 工作流配置原生视频上下文窗口。将模型接入节点，设置每个窗口的帧数、重叠量和融合方式，再把处理后的模型传给采样器。
+## 简介
 
-## 使用示例
+为 Bernini 工作流配置原生视频上下文窗口。
 
-![接入视频模型 → 设置窗口帧数 → 调整重叠与融合方式 → 交给视频采样器](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 分别设置上下文帧数、重叠量与步幅
+- 支持均匀窗口调度与线性融合
+- 可切换 FreeNoise 并输出详细日志
+
+<a name="catalog"></a>
+
+[查看参数与接线图](#ports)
+
+## 示例
+
+<details>
+<summary>设置视频采样窗口与重叠量</summary>
+
+相关节点　[Bernini Native Context · 保留原滑窗/FreeNoise](#node-1)
+
+![设置视频采样窗口与重叠量](docs-cn/art/workflow.svg)
+
+![Bernini Native Context · 保留原滑窗/FreeNoise 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [Bernini Native Context · 保留原滑窗/FreeNoise](#node-1)。
+
+将视频模型接入节点，指定每个上下文窗口的帧数和相邻窗口的重叠量。调整融合方式后，可重点检查窗口交界处的运动是否连续。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-bernini-native-context-compat-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Bernini Native Context · 保留原滑窗/FreeNoise**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Bernini Native Context · 保留原滑窗/FreeNoise`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Bernini Native Context · 保留原滑窗/FreeNoise](#node-1) | `BerniniNativeContextCompat` | 8 / 0 | `MODEL` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### Bernini Native Context · 保留原滑窗/FreeNoise
+<details>
+<summary>Bernini Native Context · 保留原滑窗/FreeNoise</summary>
 
 工作流标识 `BerniniNativeContextCompat`　·　菜单 `model/patch/bernini`
 
@@ -52,13 +74,13 @@ comfy node install comfyui-bernini-native-context-compat-offline@1.0.4 --mode lo
 | 必填 | `verbose` | `BOOLEAN` | 布尔值 |
 | 输出 1 | `MODEL` | `MODEL` | 扩散模型 |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
